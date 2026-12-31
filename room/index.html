@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taran Matharu, the room</title>
+<meta name="description" content="Nine projects by Taran Matharu, told inside one 3D room between a rainy night and the next morning.">
+<meta name="claude:search" content="Taran Matharu's portfolio told as a scroll story inside one realistic 3D room. Scrolling moves the camera from object to object while rainy night turns to sunrise. Most objects are small working demos: scrub a clock to see who is on shift, hold a word to hear it spoken, tamper with a signed log, cut a link in a network and watch it repair itself. Personal site, 3D portfolio, scrollytelling, WebGL.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c">
+<meta property="og:title" content="Taran Matharu, the room"><meta property="og:description" content="Nine projects, told inside one 3D room between a rainy night and the next morning."><meta property="og:type" content="website"><meta property="og:image" content="https://taran-room.vercel.app/a/poster-wide.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+<style>
+/* 1. tokens */
+:root{color-scheme:dark;
+--night:#0b0d0c;--paper:#f1e9d8;--ink:#171512;--lamp:#f2b45f;--alarm:#ff7a5c;
+--dim:color-mix(in srgb,var(--paper) 74%,var(--night));--line:color-mix(in srgb,var(--paper) 20%,transparent);--fill:color-mix(in srgb,var(--paper) 9%,transparent);--glass:color-mix(in srgb,var(--night) 58%,transparent);
+--head:"Libre Caslon Display","Iowan Old Style",Georgia,serif;--ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--gut:max(20px,env(safe-area-inset-left));--out:cubic-bezier(.16,1,.3,1);--r:4px}
+/* 2. base */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;overflow-x:clip;background:var(--night);color:var(--paper);font:400 16px/1.5 var(--ui);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,ol,dl,dd{margin:0;padding:0;font-weight:400}ul,ol{list-style:none}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{background:none;border:0;padding:0;cursor:pointer}
+:is(button,a,input):focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+/* 3. stage */
+#stage,#stage picture,#stage img,#c{position:fixed;inset:0;width:100%;height:100%}
+#stage img{object-fit:cover}
+#c{display:block;touch-action:pan-y;opacity:0;transition:opacity 1.4s}#c.in{opacity:1}#c.hot{cursor:pointer}
+#shade{position:fixed;inset:auto 0 0 0;height:66svh;background:linear-gradient(to top,color-mix(in srgb,var(--night) 95%,transparent) 38%,color-mix(in srgb,var(--night) 58%,transparent) 70%,transparent);pointer-events:none}
+#flash{position:fixed;inset:0;background:var(--paper);opacity:0;pointer-events:none;z-index:7}
+#road{pointer-events:none}
+/* 4. header and wayfinding */
+#hud{position:fixed;inset:env(safe-area-inset-top) 0 auto 0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:14px 10px 0 calc(var(--gut) - 10px)}
+#hud::before{content:"";position:absolute;inset:calc(-1*env(safe-area-inset-top)) 0 -40px 0;background:linear-gradient(color-mix(in srgb,var(--night) 80%,transparent),transparent);z-index:-1;pointer-events:none}
+#hud button{min-height:44px;min-width:44px;padding:0 10px;font-weight:500;display:inline-flex;align-items:center;gap:8px}#hud div{display:flex}
+#hud button:hover{color:var(--lamp)}
+#snd .hi,#snd[aria-pressed=true] .lo{display:none}#snd[aria-pressed=true] .hi{display:inline}#snd[aria-pressed=true]{color:var(--lamp)}
+#rail{position:fixed;inset:env(safe-area-inset-top) 0 auto 0;z-index:6;display:flex;gap:4px;padding:8px var(--gut) 0}
+#rail button{flex:1;height:18px;margin-bottom:-12px;display:grid;align-items:start}#rail i{display:block;height:2px;border-radius:2px;background:var(--line);overflow:clip}#rail i::after{content:"";display:block;height:100%;background:var(--lamp);transform:scaleX(var(--p,0));transform-origin:0 0}#rail span{display:none}
+/* 5. stops */
+article{position:fixed;inset:auto 0 0 0;z-index:3;padding:0 var(--gut) calc(24px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;pointer-events:none;display:grid;gap:10px}
+article.on{visibility:visible}article.live :is(a,button,input,.touch){pointer-events:auto}
+h1,h2{font-family:var(--head);text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(62px,18.5vw,176px);line-height:.88;letter-spacing:-.02em;margin-left:-.03em}
+h2{font-size:clamp(46px,12.6vw,96px);line-height:.96;letter-spacing:-.012em}
+.w{display:inline-block;overflow:clip;overflow-clip-margin:0;padding:.06em .04em .16em 0;margin:-.06em 0 -.16em}.w>span{display:inline-block;transform:translateY(112%);transition:transform .9s var(--out);transition-delay:calc(var(--i)*70ms)}.live .w>span{transform:none}
+article>p{max-width:34em;text-wrap:pretty}.meta{color:var(--dim);font-size:14px}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:var(--r);background:var(--paper);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.act:hover{background:var(--lamp)}.act:active{transform:translateY(1px)}.act[disabled]{opacity:.45;cursor:default}
+.act.alt{background:var(--glass);color:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}.act.alt:hover{box-shadow:inset 0 0 0 1px var(--lamp);color:var(--lamp)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.say{min-height:1.5em;font-weight:500}.say.bad{color:var(--alarm)}.say.good{color:var(--lamp)}
+/* 6. demos */
+.demo{display:grid;gap:10px;margin:4px 0 2px}
+#roster{display:grid;gap:5px;position:relative}#roster li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;font-size:14px;color:var(--dim)}#roster li.on{color:var(--paper);font-weight:600}
+#roster b{display:block;position:relative;height:13px;background:var(--fill);border-radius:3px}#roster b i{position:absolute;inset:0 auto 0 calc(var(--a)/24*100%);width:calc((var(--b) - var(--a))/24*100%);border-radius:3px;background:var(--dim);transform-origin:0 0}#roster li.on i{background:var(--lamp)}
+#roster .now{position:absolute;inset:-3px 0 -3px 60px;pointer-events:none}#roster .now i{position:absolute;inset:0 auto 0 0;width:2px;margin-left:-1px;background:var(--paper)}#roster .now{transform:none}
+#scrub{appearance:none;-webkit-appearance:none;width:calc(100% - 60px + 22px);margin:0 -11px 0 49px;height:34px;background:none;touch-action:pan-y;cursor:ew-resize}
+#scrub::-webkit-slider-runnable-track{height:2px;background:var(--line)}#scrub::-moz-range-track{height:2px;background:var(--line)}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:var(--paper);border:0}#scrub::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:0}
+#words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#words button{position:relative;min-height:54px;padding:6px 8px;border-radius:var(--r);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;line-height:1.2;overflow:clip;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#words button::before{content:"";position:absolute;inset:0;background:var(--lamp);transform:scaleX(0);transform-origin:0 0;transition:transform .15s}#words button.dw::before{transform:none;transition:transform .85s linear}#words button.ok{box-shadow:inset 0 0 0 2px var(--lamp)}#words span{position:relative}#words button.dw span{color:var(--paper);mix-blend-mode:normal;text-shadow:0 1px 5px var(--night)}
+#log{display:grid;gap:1px}#log button{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:10px;align-items:center;width:100%;min-height:40px;padding:0 10px;text-align:left;background:var(--glass);font-size:15px}#log li:first-child button{border-radius:var(--r) var(--r) 0 0}#log li:last-child button{border-radius:0 0 var(--r) var(--r)}#log code{font:500 13px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--dim)}#log button:hover{background:color-mix(in srgb,var(--paper) 14%,var(--night))}#log .bad{color:var(--alarm)}#log .bad code{color:var(--alarm);text-decoration:line-through}
+#log svg{width:16px;height:16px;fill:none;stroke:var(--lamp);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#log .bad svg{stroke:var(--alarm)}
+#task{display:grid;gap:8px}#task p{max-width:34em}#task .opt{display:grid;gap:6px}#task .opt button{text-align:left;min-height:44px;padding:9px 14px;border-radius:var(--r);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;line-height:1.3}#task .opt button:hover{box-shadow:inset 0 0 0 1px var(--lamp)}
+/* 7. project index */
+#list{position:fixed;inset:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:calc(14px + env(safe-area-inset-top)) var(--gut) 28px;background:var(--night);color:var(--paper);overflow-y:auto;overscroll-behavior:contain}
+#list .in{max-width:980px;margin:0 auto}#list .top{display:flex;justify-content:space-between;align-items:center;min-height:46px}
+#list li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:baseline;width:100%;text-align:left;padding:8px 0 12px;border-bottom:1px solid var(--line)}#list b{font:400 clamp(32px,8.4vw,56px)/1.1 var(--head);transition:transform .5s var(--out)}#list li button:hover b{color:var(--lamp);transform:translateX(10px)}#list li span{color:var(--dim);font-size:14px}.credit{margin-top:24px;font-size:13px;color:var(--dim);max-width:62em}
+/* 8. hotspots */
+.pin{position:fixed;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;z-index:2;display:grid;place-items:center;transition:opacity .4s}.pin::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 1.5px var(--paper),0 0 10px 2px color-mix(in srgb,var(--lamp) 60%,transparent);animation:br 2.8s ease-in-out infinite}.pin em{position:absolute;left:36px;font:500 14px/1 var(--ui);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .4s var(--out);text-shadow:0 1px 6px var(--night)}.pin:is(:hover,:focus-visible) em{opacity:1;transform:none}.pin.off{opacity:0;pointer-events:none}@keyframes br{50%{transform:scale(1.4)}}
+/* 9. wide */
+@media(min-width:900px){:root{--gut:max(56px,calc(50vw - 660px))}
+#shade{inset:0 auto 0 0;width:70vw;height:auto;background:linear-gradient(to right,color-mix(in srgb,var(--night) 90%,transparent),color-mix(in srgb,var(--night) 54%,transparent) 52%,transparent)}
+article{inset:0 auto 0 0;width:calc(var(--gut) + min(500px,40vw));padding:70px 0 40px var(--gut);align-content:center;gap:16px;font-size:17px}article[data-k=intro]{width:auto;align-content:end;padding-bottom:64px;gap:22px}
+#hud{padding:18px calc(var(--gut) - 10px) 0}#rail{inset:0 14px 0 auto;flex-direction:column;justify-content:center;gap:0;padding:0}#rail button{flex:none;height:30px;margin:0;display:flex;align-items:center;justify-content:flex-end;gap:12px}#rail i{width:18px;transition:transform .4s var(--out);transform-origin:100% 50%}#rail i::after{transform:scaleX(var(--q,0))}#rail span{display:block;font-size:13px;font-weight:500;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .3s var(--out);text-shadow:0 1px 6px var(--night)}#rail:hover span,#rail button:focus-visible span{opacity:1;transform:none}#rail button:hover{color:var(--lamp)}}
+@media(max-width:899px) and (max-height:700px){article{font-size:15px;gap:7px}h2{font-size:38px}}
+@media(max-height:520px){h1{font-size:56px}h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span{transform:none}}
+</style>
+</head>
+<body>
+<div id="stage"><picture><source media="(min-aspect-ratio:1/1)" srcset="a/poster-wide.webp"><img src="a/poster-tall.webp" alt="" fetchpriority="high"></picture><canvas id="c" tabindex="-1" aria-hidden="true"></canvas><div id="shade"></div></div>
+<div id="pins"></div>
+<header id="hud"><button id="home">Taran Matharu</button><div><button id="all" aria-haspopup="dialog">Projects</button><button id="snd" aria-pressed="false" aria-label="Room sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="hi" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="lo" d="M16 9.5l5 5m0-5l-5 5"/></svg></button></div></header>
+<nav id="rail" aria-label="Stops in the story"></nav>
+<main>
+<article data-k="intro" data-id="start" data-n="Start"><h1>Taran Matharu</h1><p>I design systems and build them. Nine of them live in this room, between one rainy night and the next morning.</p><p class="meta" id="load" role="status">Lighting the room</p></article>
+
+<article data-k="clock" data-id="shift-book" data-n="Shift Book"><h2>Shift Book</h2><p>Somebody has to know who is working tomorrow. This one does it for thirteen gas bars in the Fraser Valley.</p>
+<div class="demo"><ul id="roster"></ul><input id="scrub" type="range" min="0" max="23.75" step="0.25" aria-label="Time of day"><div class="row"><p class="say" id="who" aria-live="polite"></p><button class="act alt" id="cover" hidden>Cover the gap</button></div></div><p class="meta">Scheduling, hours and absences. Web app, live. Sample staff shown.</p></article>
+
+<article data-k="radio" data-id="eyevoice" data-n="EyeVoice"><h2>EyeVoice</h2><p>A voice for people who can’t use their own. Rest your gaze on a word and it is spoken aloud.</p>
+<div class="demo"><div id="words"></div><p class="say" id="said" aria-live="polite">Press a word and hold it.</p></div><p class="meta">iPad web app using the iPad’s own eye tracking. In progress.</p></article>
+
+<article data-k="envelope" data-id="jobpilot" data-n="JobPilot Canada"><h2>JobPilot Canada</h2><p>I needed a better way to look for work, so I built an Android app for the Canadian job search. Then I used it.</p><p class="meta">Android app. Heading to Google Play.</p></article>
+
+<article data-k="amber" data-id="als-study" data-n="The ALS study"><h2>The ALS study</h2><p>In ALS linked to the C9orf72 gene, one pattern of cell stress turns out to be separate from the TDP-43 pattern. I found it in public brain-tissue data and published the study openly.</p><p class="meta">Computational research, July 2026. It raises a hypothesis; it doesn’t prove a cause.</p><div class="row"><a class="act" href="https://zenodo.org/records/21288179" target="_blank" rel="noopener">Read it on Zenodo</a><span class="meta">Drag to turn the amber</span></div></article>
+
+<article data-k="books" data-id="research" data-n="AethonCore Research"><h2>AethonCore Research</h2><p>Reading everything on a subject shouldn’t need an expensive licence. Bring a question, and it shows what has been tried, what is unsolved, and where the evidence is.</p><p class="meta">Literature review platform. First test: how retracted trials keep shaping medical reviews. In progress.</p></article>
+
+<article data-k="camera" data-id="sentinel" data-n="Aethon Sentinel"><h2>Aethon Sentinel</h2><p>It watches Windows machines and keeps a record nobody can quietly rewrite. Take a photo, then tap an entry to tamper with it.</p>
+<div class="demo"><ol id="log"></ol><p class="say" id="chain" aria-live="polite"></p><div class="row"><button class="act" id="shoot">Take a photo</button><button class="act alt" id="undo" hidden>Put it back</button></div></div><p class="meta">Security monitoring with a signed, add-only log. In progress.</p></article>
+
+<article data-k="lamp" data-id="dum-e" data-n="Dum-E"><h2>Dum-E</h2><p id="lampcopy">A desk lamp that looks back. The real one follows your face; this one follows your finger.</p><div class="row"><button class="act" id="lampb">Switch it off</button></div><p class="meta">Robot lamp with OpenCV, MediaPipe and an ESP32. Both servos are moving.</p></article>
+
+<article data-k="chair" data-id="kestrel" data-n="Kestrel"><h2>Kestrel</h2><p>You learn a job by having one. Kestrel sits you down in a company that doesn’t exist and gives you real work.</p><div class="demo" id="task"></div><p class="meta">Learning platform, runs on Claude, Codex or Ollama. In progress. Sample tasks shown.</p></article>
+
+<article data-k="board" data-id="axiom" data-n="AXIOM"><h2>AXIOM</h2><p>A network engineer that practises on simulated networks. Break something, and watch it find the fault, repair it, and check its own work.</p><div class="demo"><p class="say" id="net" aria-live="polite"></p><div class="row"><button class="act" id="cut">Cut a link</button></div></div><p class="meta">Research agent. Needs no paid AI service or GPU. In progress.</p></article>
+
+<article data-k="end" data-id="contact" data-n="Morning"><h2>Good morning</h2><p>That’s the room. If you have something worth building, or a team worth joining, the door is open.</p><div class="row"><button class="act" id="copy">contact@aethoncore.ca</button><a class="act alt" href="https://www.linkedin.com/in/taran-matharu-/" target="_blank" rel="noopener">LinkedIn</a></div><p class="meta" id="copied" role="status">Tap the address to copy it</p></article>
+</main>
+<div id="road" aria-hidden="true"></div>
+<div id="flash"></div>
+<dialog id="list" aria-label="All projects"><div class="in"><div class="top"><span>Projects</span><button class="act alt" id="close">Close</button></div><ul></ul><p class="credit">3D models from the Khronos glTF sample library: chess set by the MaterialX Project and Ed Mackey, amber by Loïc Norgeot and Sketchfab, wall lamp by Eric Chadwick for Wayfair, plant by Rico Cilliers and Eric Chadwick (CC BY 4.0, edited). Camera by Maximilian Kamps, radio by Microsoft, chairs, vase and teacup by Eric Chadwick, flowers by Rico Cilliers (CC0).</p></div></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
