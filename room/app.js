@@ -350,7 +350,7 @@ $('undo').onclick = () => { log.forEach(x => x.text = x.was); drawLog(); }; $('s
 
 // Dum-E
 $('lampb').onclick = () => { snd.click(); lampT = lampT ? 0 : 1; $('lampb').textContent = lampT ? 'Switch it off' : 'Switch it on'; };
-if (matchMedia('(hover:hover)').matches) $('lampcopy').textContent = 'A desk lamp that looks back. The real one follows your face; this one follows your pointer.';
+if (matchMedia('(hover:hover)').matches) $('ptr').textContent = 'pointer';
 function lookAtPointer(e) { if (active !== IX.lamp) return; poke = U.time.value; const x = e.clientX / W * 2 - 1, y = 1 - e.clientY / H * 2, side = W >= 900; aimT.set(clamp((x - (side ? .34 : 0)) * 1.1, -1, 1), clamp(.55 - (y - .1) * .9, .35, 1.4), -.75); }
 
 // Kestrel: a sample first morning
@@ -398,4 +398,4 @@ function onSize() { const keep = pos; if (innerWidth === lw && Math.abs(innerHei
 addEventListener('resize', onSize); lw = innerWidth; size(); resizeRoad(); measure(); arts.forEach((a, i) => a.inert = i > 0); arts[0].classList.add('on', 'live'); arts[0].style.opacity = 1;
 Object.assign(DEBUG, { jump, KEYS, STOPS, IX, cam, U, node, links, net, groups, set(p) { scrollTo({ top: p * step(), behavior: 'instant' }); pos = p; }, aim(x, y, z) { poke = 1e9; aimT.set(x, y, z); aim.copy(aimT); } });
 load().then(() => { rigAmber(); size(); ready = true; const k = byHash(); if (k) { jump(k, true); pos = IX[k]; } $('load').textContent = 'Scroll, or tap something that glows'; DEBUG.ready = true; requestAnimationFrame(t => { last = t; frame(t); canvas.classList.add('in'); }); })
-  .catch(e => { console.error(e); $('load').textContent = 'The 3D room could not be opened on this device. Every project is listed under Projects.'; DEBUG.err = String(e); });
+  .catch(e => { console.error(e); DEBUG.err = String(e); dispatchEvent(new Event('room-failed')); });

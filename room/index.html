@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="flat">
 <head>
 <meta charset="utf-8">
 <title>Taran Matharu, the room</title>
 <meta name="description" content="Nine projects by Taran Matharu, told inside one 3D room between a rainy night and the next morning.">
 <meta name="claude:search" content="Taran Matharu's portfolio told as a scroll story inside one realistic 3D room. Scrolling moves the camera from object to object while rainy night turns to sunrise. Most objects are small working demos: scrub a clock to see who is on shift, hold a word to hear it spoken, tamper with a signed log, cut a link in a network and watch it repair itself. Personal site, 3D portfolio, scrollytelling, WebGL.">
+<script>try{const g=document.createElement("canvas").getContext("webgl2");if(g){document.documentElement.classList.remove("flat");g.getExtension("WEBGL_lose_context")?.loseContext()}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d0c">
 <meta property="og:title" content="Taran Matharu, the room"><meta property="og:description" content="Nine projects, told inside one 3D room between a rainy night and the next morning."><meta property="og:type" content="website"><meta property="og:image" content="https://taran-room.vercel.app/a/poster-wide.webp"><meta name="twitter:card" content="summary_large_image">
@@ -78,6 +79,11 @@ article{inset:0 auto 0 0;width:calc(var(--gut) + min(500px,40vw));padding:70px 0
 @media(max-width:899px) and (max-height:700px){article{font-size:15px;gap:7px}h2{font-size:38px}}
 @media(max-height:520px){h1{font-size:56px}h2{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span{transform:none}}
+/* 10. no 3D on this device: the same story as a plain, readable page */
+.flat .try,.flat #c,.flat #rail,.flat #pins,.flat #road,.flat #shade,.flat #hud,.flat .demo,.flat [data-k=lamp] .row,.flat #load,.flat #copied,.flat [data-k=amber] span.meta{display:none}
+.flat #stage::after{content:"";position:fixed;inset:0;background:linear-gradient(color-mix(in srgb,var(--night) 62%,transparent),color-mix(in srgb,var(--night) 90%,transparent) 85svh)}
+.flat main{position:relative;z-index:1;padding:34svh var(--gut) 15svh;display:grid;gap:clamp(64px,13svh,120px)}
+.flat article{position:static;inset:auto;width:auto;max-width:640px;padding:0;opacity:1!important;visibility:visible;pointer-events:auto;transform:none!important}.flat article :is(a,button){pointer-events:auto}.flat .w>span{transform:none}
 </style>
 </head>
 <body>
@@ -100,14 +106,14 @@ article{inset:0 auto 0 0;width:calc(var(--gut) + min(500px,40vw));padding:70px 0
 
 <article data-k="books" data-id="research" data-n="AethonCore Research"><h2>AethonCore Research</h2><p>Reading everything on a subject shouldn’t need an expensive licence. Bring a question, and it shows what has been tried, what is unsolved, and where the evidence is.</p><p class="meta">Literature review platform. First test: how retracted trials keep shaping medical reviews. In progress.</p></article>
 
-<article data-k="camera" data-id="sentinel" data-n="Aethon Sentinel"><h2>Aethon Sentinel</h2><p>It watches Windows machines and keeps a record nobody can quietly rewrite. Take a photo, then tap an entry to tamper with it.</p>
+<article data-k="camera" data-id="sentinel" data-n="Aethon Sentinel"><h2>Aethon Sentinel</h2><p>It watches Windows machines and keeps a record nobody can quietly rewrite.<span class="try"> Take a photo, then tap an entry to tamper with it.</span></p>
 <div class="demo"><ol id="log"></ol><p class="say" id="chain" aria-live="polite"></p><div class="row"><button class="act" id="shoot">Take a photo</button><button class="act alt" id="undo" hidden>Put it back</button></div></div><p class="meta">Security monitoring with a signed, add-only log. In progress.</p></article>
 
-<article data-k="lamp" data-id="dum-e" data-n="Dum-E"><h2>Dum-E</h2><p id="lampcopy">A desk lamp that looks back. The real one follows your face; this one follows your finger.</p><div class="row"><button class="act" id="lampb">Switch it off</button></div><p class="meta">Robot lamp with OpenCV, MediaPipe and an ESP32. Both servos are moving.</p></article>
+<article data-k="lamp" data-id="dum-e" data-n="Dum-E"><h2>Dum-E</h2><p id="lampcopy">A desk lamp that looks back. The real one follows your face<span class="try">; this one follows your <span id="ptr">finger</span></span>.</p><div class="row"><button class="act" id="lampb">Switch it off</button></div><p class="meta">Robot lamp with OpenCV, MediaPipe and an ESP32. Both servos are moving.</p></article>
 
 <article data-k="chair" data-id="kestrel" data-n="Kestrel"><h2>Kestrel</h2><p>You learn a job by having one. Kestrel sits you down in a company that doesn’t exist and gives you real work.</p><div class="demo" id="task"></div><p class="meta">Learning platform, runs on Claude, Codex or Ollama. In progress. Sample tasks shown.</p></article>
 
-<article data-k="board" data-id="axiom" data-n="AXIOM"><h2>AXIOM</h2><p>A network engineer that practises on simulated networks. Break something, and watch it find the fault, repair it, and check its own work.</p><div class="demo"><p class="say" id="net" aria-live="polite"></p><div class="row"><button class="act" id="cut">Cut a link</button></div></div><p class="meta">Research agent. Needs no paid AI service or GPU. In progress.</p></article>
+<article data-k="board" data-id="axiom" data-n="AXIOM"><h2>AXIOM</h2><p>A network engineer that practises on simulated networks. It finds the fault, repairs it, and checks its own work.<span class="try"> Break something and watch.</span></p><div class="demo"><p class="say" id="net" aria-live="polite"></p><div class="row"><button class="act" id="cut">Cut a link</button></div></div><p class="meta">Research agent. Needs no paid AI service or GPU. In progress.</p></article>
 
 <article data-k="end" data-id="contact" data-n="Morning"><h2>Good morning</h2><p>That’s the room. If you have something worth building, or a team worth joining, the door is open.</p><div class="row"><button class="act" id="copy">contact@aethoncore.ca</button><a class="act alt" href="https://www.linkedin.com/in/taran-matharu-/" target="_blank" rel="noopener">LinkedIn</a></div><p class="meta" id="copied" role="status">Tap the address to copy it</p></article>
 </main>
@@ -115,6 +121,11 @@ article{inset:0 auto 0 0;width:calc(var(--gut) + min(500px,40vw));padding:70px 0
 <div id="flash"></div>
 <dialog id="list" aria-label="All projects"><div class="in"><div class="top"><span>Projects</span><button class="act alt" id="close">Close</button></div><ul></ul><p class="credit">3D models from the Khronos glTF sample library: chess set by the MaterialX Project and Ed Mackey, amber by Loïc Norgeot and Sketchfab, wall lamp by Eric Chadwick for Wayfair, plant by Rico Cilliers and Eric Chadwick (CC BY 4.0, edited). Camera by Maximilian Kamps, radio by Microsoft, chairs, vase and teacup by Eric Chadwick, flowers by Rico Cilliers (CC0).</p></div></dialog>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
-<script type="module" src="./app.js"></script>
+<script type="module">
+const flat = () => { document.documentElement.classList.add("flat"); document.querySelectorAll("article").forEach(a => a.inert = false); };
+addEventListener("room-failed", flat);
+if (!document.documentElement.classList.contains("flat")) import("./app.js").catch(e => { console.error(e); flat(); });
+document.getElementById("copy").addEventListener("click", () => { if (document.documentElement.classList.contains("flat")) navigator.clipboard?.writeText("contact@aethoncore.ca").catch(() => {}); });
+</script>
 </body>
 </html>
